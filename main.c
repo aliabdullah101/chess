@@ -15,10 +15,10 @@ int main() {
     printf("White's move:");
     int i=1;
     while (i) {
+        game_loop();
       if (game_end()) {
           i--;
       }
-        game_loop();
     }
     printf("game over\n");
     return 0;
