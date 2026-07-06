@@ -19,6 +19,7 @@ extern int w_kr_flag;
 extern int w_qr_flag;
 extern int b_kr_flag;
 extern int b_qr_flag;
+extern int passant_counter;
 extern char board[9][9];
 //board generation and game setup
 void generate_board();

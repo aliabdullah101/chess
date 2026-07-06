@@ -6,6 +6,7 @@ int w_kr_flag=0;
 int w_qr_flag=0;
 int b_kr_flag=0;
 int b_qr_flag=0;
+int passant_counter=0;
 int main() {
     initialize_board();
     generate_board();
@@ -100,6 +101,12 @@ void game_loop() {
                 board[6][1]='r';
                 board[5][1]='x';
                 board[8][1]='x';
+            }
+            if (pawn_check(xpos1,ypos1,xpos2,ypos2)==PASSANT_FLAG_WHITE) {
+                passant_counter=0;
+            }
+            else {
+                passant_counter=1; //finish working on en passant verification
             }
             generate_board();
             turn=(turn+1)%2;
