@@ -10,13 +10,6 @@ int global_validity(int x1, int y1, int x2, int y2) {
     if (!king_safety(x1, y1, x2, y2)) {
         return 0;
     }
-    int pc = pawn_check(x1, y1, x2, y2);
-    if (pc==PASSANT_FLAG_WHITE||pc==PASSANT_FLAG_BLACK) {
-        int result = passant_check(pc,0xb0a4d);//potential board flag
-        if (!result) {
-            return 0;
-        }
-    }
     if (out_of_bounds(x1,9-y1,x2,9-y2)==CASTLING_KING) {
         if (turn == WHITE) {
             return castling(w_kr_flag,w_qr_flag,CASTLING_KING);

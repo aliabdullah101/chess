@@ -102,12 +102,6 @@ void game_loop() {
                 board[5][1]='x';
                 board[8][1]='x';
             }
-            if (pawn_check(xpos1,ypos1,xpos2,ypos2)==PASSANT_FLAG_WHITE) {
-                passant_counter=0;
-            }
-            else {
-                passant_counter=1; //finish working on en passant verification
-            }
             generate_board();
             turn=(turn+1)%2;
             if (turn==WHITE) {
@@ -127,13 +121,15 @@ void game_loop() {
         if (board[xpos2][9-ypos2]!=promotion) {
             board[xpos2][9-ypos2]=tmp;
         }
+        if (board[xpos2][9-ypos2]=='P' && board[xpos2][9-(ypos2-1)]=='p') {
+            board[xpos2][9-(ypos2-1)]='x';
+        }
         if (board[1][1]!='r'){b_qr_flag=1;}
         if (board[8][1]!='r'){b_kr_flag=1;}
         if (board[1][8]!='R'){w_qr_flag=1;}
         if (board[8][8]!='R'){w_kr_flag=1;}
         if (board[5][1]!='k'){b_qr_flag=1;b_kr_flag=1;}//if the king moves then it can't castle with either rook
         if (board[5][8]!='K'){w_qr_flag=1;w_kr_flag=1;}
-        //so far for castling have put the set-up efforts into it, but haven't actually moved the pieces yet.
         generate_board();
         if (turn==WHITE) {
             printf("\nWhite's move: ");

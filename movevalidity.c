@@ -111,17 +111,28 @@ int not_your_piece(int x, int y) {
 }
 int pawn_check(int x1,int y1,int x2,int y2) {
     //pawns can do en passant
+    printf("%d\n",passant_counter);
+    if (passant_counter) {
+        if (board[x2][y2] == 'x'&& abs(x2-x1)==1 && abs(y2-y1)==1 && (board[x2][y1] == 'p'|| board[x2][y1] == 'P')) {
+            return 1;
+        }
+    }
+    if (passant_counter!=0) {
+        passant_counter--;
+    }
     //flags are returned because these are necessary but not sufficient conditions for en passant
     if (turn==BLACK && y1==2 && y2==4 && board[x1][y2]=='x' && board[x1][y2+1]=='x') {
         if (x1<7) {
             if (board[x1+1][y2]=='P') {
                 printf("En passant is possible for white\n");
+                passant_counter++;
                 return PASSANT_FLAG_WHITE;
             }
         }
         if (x1 > 2) {
             if (board[x1-1][y2]=='P') {
                 printf("En passant is possible for white\n");
+                passant_counter++;
                 return PASSANT_FLAG_WHITE;
             }
         }
