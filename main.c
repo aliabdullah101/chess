@@ -121,7 +121,7 @@ void game_loop() {
         if (board[xpos2][9-ypos2]!=promotion) {
             board[xpos2][9-ypos2]=tmp;
         }
-        if (board[xpos2][9-ypos2]=='P' && board[xpos2][9-(ypos2-1)]=='p') {
+        if (passant_counter && board[xpos2][9-ypos2]=='P' && board[xpos2][9-(ypos2-1)]=='p') {
             board[xpos2][9-(ypos2-1)]='x';
         }
         if (board[1][1]!='r'){b_qr_flag=1;}
