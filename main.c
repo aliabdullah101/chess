@@ -113,7 +113,27 @@ void game_loop() {
             return;
         }
         if (out_of_bounds(xpos1,ypos1,xpos2,ypos2)==CASTLING_QUEEN) {
-            //same thing.
+            if (turn == WHITE) {
+                board[3][8]='K';
+                board[4][8]='R';
+                board[1][8]='x';
+                board[5][8]='x';
+            }
+            if (turn == BLACK) {
+                board[3][1]='k';
+                board[4][1]='r';
+                board[1][1]='x';
+                board[5][1]='x';
+            }
+            generate_board();
+            turn=(turn+1)%2;
+            if (turn==WHITE) {
+                printf("\nWhite's move: ");
+            }
+            if (turn==BLACK) {
+                printf("\nBlack's move: ");
+            }
+            return;
         }
         turn=(turn+1)%2;
         char tmp = board[xpos1][9-ypos1];
