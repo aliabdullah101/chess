@@ -122,7 +122,7 @@ int pawn_check(int x1,int y1,int x2,int y2) {
     }
     //flags are returned because these are necessary but not sufficient conditions for en passant
     if (turn==BLACK && y1==2 && y2==4 && board[x1][y2]=='x' && board[x1][y2-1]=='x') {
-        if (x1<7) {
+        if (x1 < 7) {
             if (board[x1+1][y2]=='P') {
                 printf("En passant is possible for white\n");
                 passant_counter++;
@@ -137,12 +137,21 @@ int pawn_check(int x1,int y1,int x2,int y2) {
             }
         }
     }
-    if (turn==WHITE && y1 == 5 && y2 == 6 && board[x2][y2]=='x' && abs(x2-x1)==1 && board[x2][y2-1]=='p') {
-        printf("En passant is possible for black\n");
-        //return PASSANT_FLAG_WHITE;
-    }
-    if (turn==BLACK && y1 == 4 && y2 == 3 && board[x2][y2]=='x' && abs(x2-x1)==1 && board[x2][y2+1]=='P') {
-        //return PASSANT_FLAG_BLACK;
+    if (turn==WHITE && y1 == 7 && y2 == 5 && board[x1][y2]=='x' && board[x1][y2+1]=='x') {
+        if (x1 < 7) {
+            if (board[x1+1][y2]=='p') {
+                printf("En passant is possible for black\n");
+                passant_counter++;
+                return PASSANT_FLAG_BLACK;
+            }
+        }
+        if (x1 > 2) {
+            if (board[x1-1][y2]=='p') {
+                printf("En passant is possible for black\n");
+                passant_counter++;
+                return PASSANT_FLAG_BLACK;
+            }
+        }
     }
     //pawns cannot move forward if a friendly or enemy piece is in front of it
     if (turn==WHITE) {
